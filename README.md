@@ -9,6 +9,7 @@ Vladimir Zaigrajew, Michał Piechota, Gaspar Sekula, Paweł Gelar, Przemysław B
 Interpreting the concepts encoded by individual neurons in deep neural networks is a crucial step towards understanding their complex decision-making processes and ensuring AI safety. Despite recent progress in neuron labeling, existing methods often limit the search space to predefined concept vocabularies or produce overly specific descriptions that fail to capture higher-order, global concepts. We introduce LINE, a novel, training-free iterative approach tailored for open-vocabulary concept labeling in vision models. Operating in a strictly gray-box setting, LINE leverages a large language model and a text-to-image generator to iteratively propose and refine concepts in a closed loop, guided by activation history. We demonstrate that LINE achieves state-of-the-art performance across multiple model architectures, yielding AUC improvements of up to 0.15 on ImageNet and 0.05 on Places365, while discovering, on average, 25% of new concepts missed by predefined vocabularies. Beyond identifying the top concept, LINE provides a complete generation history, enabling polysemanticity evaluation and producing supporting visual explanations that rival gradient-dependent activation maximization methods.
 
 [![arXiv](https://img.shields.io/badge/arXiv-2604.08039-b31b1b.svg)](https://arxiv.org/abs/2604.08039)
+[![OpenReview](https://img.shields.io/badge/OpenReview-NeurIPS%202026-8c1b13.svg)](https://openreview.net/forum?id=Cyqy5Yh0Ho&noteId=Cyqy5Yh0Ho)
 
 <p align="center"><img src="assets/main.png" alt="LINE overview"/></p>
 
@@ -286,6 +287,10 @@ After that, pass your ID to `--explained_model` when running `main.py` to explai
 > [!NOTE]
 > The `transforms` argument (default: `transform_images` from [transform_images.py](transform_images.py)) converts PIL images to model input tensors. Supply a custom callable if your model expects different preprocessing.
 
+## 📝 Minor discrepancies with the camera-ready version
+
+> [!NOTE]
+> **Corr values in Tables 1, 10 and 11.** A few published numbers in the camera-ready version are slightly off. No ranking, highlight, or conclusion changes. See [#1](https://github.com/CredibleAI/LINE/issues/1) for the corrected values and explanation.
 
 ## 🙏 Acknowledgements
 
@@ -295,11 +300,11 @@ We thank Simone Carnemolla, Matteo Pennisi, Sarinda Samarasinghe, Giovanni Belli
 If you use this repository in your research, please cite it as:
 ```bibtex
 @inproceedings{
-anonymous2026line,
-title={{LINE}: {LLM}-based Iterative Neuron Explanations for Vision Models},
-author={Zaigrajew, Vladimir and Piechota, Micha{\l} and Sekula, Gaspar and Gelar, Pawe{\l} and Biecek, Przemys{\l}aw},
-booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
-year={2026},
-url={https://openreview.net/forum?id=Cyqy5Yh0Ho}
+  zaigrajew2026line,
+  title={{LINE}: {LLM}-based Iterative Neuron Explanations for Vision Models},
+  author={Vladimir Zaigrajew and Micha{\l} Piechota and Gaspar Sekula and Pawe{\l} Gelar and Przemyslaw Biecek},
+  booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
+  year={2026},
+  url={https://openreview.net/forum?id=Cyqy5Yh0Ho}
 }
 ```
